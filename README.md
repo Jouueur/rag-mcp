@@ -6,7 +6,8 @@ Serveur **MCP** (Model Context Protocol) qui permet à Claude d'interroger mes c
 
 - Python 3.12 · [uv](https://docs.astral.sh/uv/)
 - MCP Python SDK v2 (`MCPServer`)
-- ChromaDB (base vectorielle locale, embeddings `all-MiniLM-L6-v2`)
+- ChromaDB (base vectorielle locale)
+- sentence-transformers, modèle multilingue `paraphrase-multilingual-MiniLM-L12-v2` (bon en français, tourne sur CPU)
 - pypdf (extraction de texte)
 
 ## Tools exposés

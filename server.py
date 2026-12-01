@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 
 import chromadb
+from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
 from mcp.server.mcpserver import MCPServer
 from pypdf import PdfReader
 
@@ -19,10 +20,15 @@ COURSES_DIR = Path(os.environ.get("COURSES_DIR", r"H:\School\IA"))
 DB_DIR = Path(os.environ.get("RAG_DB_DIR", Path(__file__).parent / ".chroma"))
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
+EMBED_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"  # multilingue, bon en français
 
 mcp = MCPServer("rag-cours")
 _client = chromadb.PersistentClient(path=str(DB_DIR))
-_col = _client.get_or_create_collection("cours", metadata={"hnsw:space": "cosine"})
+_col = _client.get_or_create_collection(
+    f"cours-{EMBED_MODEL}",  # une collection par modèle : changer de modèle repart d'une base propre
+    embedding_function=SentenceTransformerEmbeddingFunction(model_name=EMBED_MODEL),
+    metadata={"hnsw:space": "cosine"},
+)
 
 
 def _chunks(text: str):
