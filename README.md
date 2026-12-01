@@ -33,7 +33,7 @@ Marche avec n'importe quel dossier, y compris un dossier synchronisé (Google Dr
 ## Installation
 
 ```bash
-git clone https://github.com/<toi>/rag-mcp && cd rag-mcp
+git clone https://github.com/Jouueur/rag-mcp && cd rag-mcp
 uv sync
 ```
 
